@@ -1,0 +1,105 @@
+
+<html>
+<head>
+<style>
+    .input-container {
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .input-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .styled-input {
+            width: 250px;
+            padding: 10px 12px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .styled-input:focus {
+            border-color: #4CAF50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+        }
+
+        .styled-input::placeholder {
+            color: #aaa;
+        }
+        </style>
+</head>
+
+<body>
+    <input type="text" id="searchTxt" onkeyup="filter()" value="" class="styled-input" placeholder="searched options"/>
+    <br>
+    <!-- <button onclick="filter()">Filter</button> -->
+    <br>
+    <div id="data">
+         <select id="countriesOptions">
+            <option><b>India</b></option>
+            <option><b>USA</b></option>
+            <option><b>Iran</b></option>
+            <option><b>UK</b></option>
+            <option><b>Pakistan</b></option>
+            <option><b>Srilanka</b></option>
+            
+        </select> 
+         
+    </div>
+    
+    
+
+</body>
+
+<script>
+        var countriesList =[]; 
+        function loaddata() {
+            var select=document.getElementById("countriesOptions");
+            countriesList=[];
+
+            for(var i=0; i<select.option.length;i++){
+                countriesList.push(select.option[i].value);
+            }
+        }
+        // var filteredOptionsList = [];
+        // var testList = document.getElementsByTagName("option");
+        // console.log(testList);
+        // console.log(countriesList);
+        
+        // for(var i=0;i<testList.length;i++){
+        //     testArr.push(testList[i].innerText);
+        // }
+        
+        //  console.log(document.getElementById("searchTxt"));// null 
+        function filter(){
+            var x = document.getElementById("searchTxt").value;
+            listsize=applyFilter(x);
+            document.getElementById("countrieslist").size=listsize
+            
+        }
+        // var filteredEle = document.getElementById("countriesOptions");
+         var filteredOptionsList = [];
+        function applyFilter(searchTxt){
+
+            //  var filteredOptionsList = [];
+            for(var i=0;i<countriesList.length;i++){
+                if((countriesList[i].toLowerCase()).startsWith(searchTxt.toLowerCase())){
+                    // console.log(countriesList[i]);
+                    filteredOptionsList.push("<option>"+countriesList[i]+"</option>");
+
+                }
+            }
+            document.getElementById("countrieslist").innerHTML  =filteredOptionsList.join();
+            return filteredOptionsList.length;
+        }
+
+    </script>
+</html>
